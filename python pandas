@@ -1,0 +1,12 @@
+import pandas as pd
+
+# Load data
+df = pd.read_csv('products.csv')
+
+# Filter, sort, and find top 5
+top_electronics = df[
+    (df['category'] == 'Electronics') &
+    (df['price'] > 500)
+].sort_values('price', ascending=False).head(5)
+
+print(top_electronics[['product_name', 'price']]) # Select specific columns
